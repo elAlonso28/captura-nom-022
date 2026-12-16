@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Captura NOM-022</title>
+<meta name="claude:search" content="Aplicación de campo para el teléfono que captura los formatos OAL-F-013, 014, 015 y 016 de la NOM-022-STPS-2015: electrodos, resistencia de puesta a tierra, continuidad y humedad relativa. Grafica resistencia contra distancia, calcula error, incertidumbre y criterio, y descarga cada formato en Excel. Bandas verdes como la hoja de campo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#92d050">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--ink:light-dark(#15191b,#eef2f0);--mut:light-dark(#545c60,#a9b3b1);--line:light-dark(#c9cfcd,#3a4346);--cell:light-dark(#eceeed,#20272a);--in:light-dark(#fff,#0f1314);--kla:#92d050;--on:#12200a;--curve:light-dark(#4f8f2c,#8bcf5f);--blue:light-dark(#0b6fa4,#62bdf0);--zona:light-dark(#9dc3e6,#1f5479);--bad:light-dark(#b3261e,#ff8a80);--ok:light-dark(#2d6b12,#a5e06f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+header img{width:132px;height:auto;background:#fff;border-radius:4px;display:block}
+#est{margin-left:auto;font-size:13px;color:var(--mut);text-align:right;line-height:1.25}
+main{max-width:820px;margin:auto;padding:0 16px 96px}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.05;font-weight:800;margin:20px 0 4px;overflow-wrap:anywhere}
+h2{background:var(--kla);color:var(--on);font-size:16px;font-weight:700;margin:24px -16px 12px;padding:8px 16px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}.bad{color:var(--bad);font-weight:600}.ok{color:var(--ok);font-weight:600}
+button,.btn{font:600 16px/1.2 Archivo,Arial,sans-serif;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--cell);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--kla);border-color:var(--kla);color:var(--on)}.txt{background:none;border-color:transparent;color:var(--blue);padding-inline:0}.del{background:none;color:var(--bad)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.acts .pri{flex:1 1 180px}
+nav{display:flex;overflow-x:auto;margin:14px -16px 0;padding:0 16px;border-bottom:1px solid var(--line);scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
+nav a{flex:none;padding:13px 12px 10px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;border-bottom:4px solid transparent}nav a[aria-current]{color:var(--ink);border-color:var(--kla)}
+.lista{list-style:none;margin:8px -16px;padding:0}.lista a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.lista a:active{background:var(--cell)}
+.lista b{font-size:22px;font-weight:800;min-width:34px}.lista strong,.lista small{display:block;overflow-wrap:anywhere}.lista small{color:var(--mut);font-size:14px}.lista .v{text-align:right;font-weight:700;max-width:130px}.lista .v small.ok{color:var(--ok)}.lista .v small.bad{color:var(--bad)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.g>*{grid-column:span 2}.g>.m{grid-column:span 1}
+label,legend{display:block;font-size:14px;font-weight:600;margin-bottom:4px;padding:0}fieldset{border:0;margin:0;padding:0}
+input,select,textarea{width:100%;min-height:46px;font:16px/1.3 Archivo,Arial,sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--in);color:var(--ink)}textarea{min-height:84px;resize:vertical}
+.seg{display:flex}.seg label{flex:1;margin:0;position:relative}.seg input{position:absolute;opacity:0;inset:0}.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);margin-left:-1px;font-weight:600;font-size:15px;background:var(--in);padding:4px}.seg input:checked+span{background:var(--kla);color:var(--on);border-color:var(--kla)}.seg input:focus-visible+span{outline:3px solid var(--blue)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{background:var(--cell);font-size:13px;font-weight:600;line-height:1.2}th,td{border:1px solid var(--line);padding:6px;text-align:center}
+.lec{table-layout:fixed}.lec th:first-child{width:17%}.lec th:last-child{width:20%}.lec td{padding:0}.lec input{text-align:center;padding:8px 4px;border-color:transparent;border-radius:0}.lec .z td:nth-child(3) input{background:var(--zona);font-weight:700}
+.eq{font-size:14px;color:var(--mut);margin:6px 0 0}
+#graf{position:relative;border:1px solid var(--line);padding:8px 4px 4px;touch-action:pan-y}#graf svg{display:block;width:100%;height:270px}#graf text{font:13px Archivo,Arial,sans-serif;fill:var(--mut)}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:5px 9px;border-radius:4px;transform:translate(-50%,-130%);white-space:nowrap}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-width:1px 0 0 1px;margin-top:12px}.res div{border:1px solid var(--line);border-width:0 1px 1px 0;padding:9px 10px;font-size:14px;color:var(--mut)}.res strong{display:block;font-size:22px;line-height:1.2;color:var(--ink);font-weight:800}.res .bad{color:var(--bad)}.res .ok{color:var(--ok)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:11px 0}
+.bar{height:12px;background:var(--cell);position:relative;margin:8px 0}.bar i{display:block;height:100%;background:var(--curve)}.bar i.x{background:var(--bad)}.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.fila{padding:13px 0;border-bottom:1px solid var(--line)}.fila>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fila b{font-weight:800;font-size:18px;white-space:nowrap}
+.vacio{padding:26px 0 6px}.vacio svg{width:100%;max-width:420px;display:block;margin:0 auto 12px}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:min(420px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#0009}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:6px;font-weight:600;z-index:9}
+</style></head><body>
+<header><a href="#inicio" aria-label="Inicio"><img src="logo.jpg" alt="Kino Laboratorios" width="132" height="40"></a><div id="est" role="status">Abriendo…</div></header>
+<main id="app"><h1>Captura NOM-022</h1></main>
+<dialog id="dlg"><p id="dq"></p><div class="acts"><button id="dsi" class="del" type="button"></button><button id="dno" type="button">Cancelar</button></div></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="jszip.min.js"></script><script src="calculo.js"></script><script src="app.js"></script>
+</body></html>
